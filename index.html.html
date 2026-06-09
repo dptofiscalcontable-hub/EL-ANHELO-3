@@ -1,0 +1,1326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Fundación Rancho El Anhelo — Equinoterapia para Tod@s</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap');
+
+    :root {
+      --verde:       #1A6B6B;
+      --verde-claro: #2A9090;
+      --verde-mint:  #3DBDB3;
+      --dorado:      #D4A843;
+      --dorado-claro:#E8C97A;
+      --marino:      #1B3A6E;
+      --marino-claro:#2A4F8F;
+      --blanco:      #FFFFFF;
+      --crema:       #F7F8F5;
+      --gris-texto:  #4A5568;
+      --gris-suave:  #718096;
+      --gris-borde:  #E2E8F0;
+      --negro:       #1A202C;
+    }
+
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--blanco);
+      color: var(--negro);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed; top:0; left:0; right:0; z-index:200;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 1px solid var(--gris-borde);
+      backdrop-filter: blur(10px);
+      height: 72px;
+      display: flex; align-items: center;
+      padding: 0 6%;
+      justify-content: space-between;
+      transition: box-shadow 0.3s;
+    }
+
+    nav.scrolled { box-shadow: 0 2px 20px rgba(0,0,0,0.08); }
+
+    .nav-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .nav-logo-svg { width:48px; height:48px; }
+    .nav-brand-text { display:flex; flex-direction:column; line-height:1.2; }
+    .nav-brand-main {
+      font-family:'Merriweather', serif;
+      font-weight:700; font-size:0.9rem;
+      color: var(--marino); letter-spacing:0.01em;
+    }
+    .nav-brand-sub {
+      font-size:0.65rem; color:var(--verde);
+      font-weight:600; letter-spacing:0.12em;
+      text-transform:uppercase;
+    }
+
+    .nav-links { display:flex; gap:2rem; list-style:none; align-items:center; }
+    .nav-links a {
+      font-size:0.83rem; font-weight:500;
+      color:var(--gris-texto); text-decoration:none;
+      transition:color 0.25s;
+    }
+    .nav-links a:hover { color:var(--verde); }
+
+    .nav-cta {
+      background:var(--verde); color:var(--blanco) !important;
+      padding:0.5rem 1.25rem; border-radius:100px;
+      font-weight:600 !important; font-size:0.82rem !important;
+      transition:background 0.25s !important;
+    }
+    .nav-cta:hover { background:var(--verde-claro) !important; }
+
+    .hamburger {
+      display:none; flex-direction:column; gap:5px; cursor:pointer;
+      background:none; border:none; padding:4px;
+    }
+    .hamburger span {
+      width:24px; height:2px; background:var(--marino);
+      border-radius:2px; transition:all 0.3s;
+    }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      align-items: center;
+      padding: 100px 6% 60px;
+      gap: 4rem;
+      background: linear-gradient(135deg, var(--crema) 0%, #EFF6F6 50%, var(--crema) 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::before {
+      content:'';
+      position:absolute; top:-60px; right:-60px;
+      width:500px; height:500px;
+      background: radial-gradient(circle, rgba(26,107,107,0.06) 0%, transparent 70%);
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .hero::after {
+      content:'';
+      position:absolute; bottom:-80px; left:-80px;
+      width:400px; height:400px;
+      background: radial-gradient(circle, rgba(212,168,67,0.07) 0%, transparent 70%);
+      border-radius:50%;
+      pointer-events:none;
+    }
+
+    .hero-content { position:relative; z-index:2; }
+
+    .hero-eyebrow {
+      display:inline-flex; align-items:center; gap:8px;
+      font-size:0.72rem; font-weight:600;
+      letter-spacing:0.14em; text-transform:uppercase;
+      color:var(--verde); margin-bottom:1.5rem;
+    }
+
+    .hero-eyebrow-dot {
+      width:7px; height:7px; border-radius:50%;
+      background:var(--dorado);
+      animation: heartbeat 2.5s ease-in-out infinite;
+    }
+
+    @keyframes heartbeat {
+      0%,100%{ transform:scale(1); opacity:1; }
+      50%{ transform:scale(1.4); opacity:0.6; }
+    }
+
+    .hero h1 {
+      font-family:'Merriweather', serif;
+      font-size: clamp(2.2rem, 4.5vw, 3.6rem);
+      font-weight:900; line-height:1.1;
+      color: var(--marino);
+      margin-bottom:1.5rem;
+    }
+
+    .hero h1 em {
+      font-style:italic; color:var(--verde);
+      font-weight:300;
+    }
+
+    .hero-desc {
+      font-size:1.05rem; color:var(--gris-texto);
+      line-height:1.75; margin-bottom:2.5rem;
+      max-width:520px;
+    }
+
+    .hero-actions { display:flex; gap:1rem; flex-wrap:wrap; }
+
+    .btn-primary {
+      background:var(--verde); color:var(--blanco);
+      padding:0.85rem 2rem; border-radius:100px;
+      font-size:0.9rem; font-weight:600;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      transition:background 0.25s, transform 0.2s;
+      box-shadow: 0 4px 16px rgba(26,107,107,0.3);
+    }
+    .btn-primary:hover { background:var(--verde-claro); transform:translateY(-2px); }
+
+    .btn-secondary {
+      background:transparent; color:var(--marino);
+      padding:0.85rem 2rem; border-radius:100px;
+      font-size:0.9rem; font-weight:600;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      border:2px solid var(--gris-borde);
+      transition:border-color 0.25s, color 0.25s;
+    }
+    .btn-secondary:hover { border-color:var(--verde); color:var(--verde); }
+
+    .hero-visual {
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      position:relative; z-index:2;
+    }
+
+    /* Logo grande animado */
+    .logo-grande {
+      width: min(380px, 90%);
+      height: auto;
+      filter: drop-shadow(0 20px 40px rgba(26,107,107,0.15));
+      animation: float 6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%,100%{ transform:translateY(0px); }
+      50%{ transform:translateY(-12px); }
+    }
+
+    .hero-trust {
+      display:flex; gap:2rem; margin-top:3rem;
+      flex-wrap:wrap; align-items:center;
+    }
+
+    .trust-item { text-align:center; }
+    .trust-num {
+      font-family:'Merriweather', serif;
+      font-size:1.9rem; font-weight:900;
+      color:var(--marino); display:block; line-height:1;
+    }
+    .trust-label {
+      font-size:0.72rem; color:var(--gris-suave);
+      text-transform:uppercase; letter-spacing:0.08em;
+      margin-top:3px;
+    }
+    .trust-sep { width:1px; height:36px; background:var(--gris-borde); }
+
+    /* ── BAND ── */
+    .band {
+      background:var(--marino);
+      padding:1.5rem 6%;
+      display:flex; align-items:center; justify-content:center;
+      gap:3rem; flex-wrap:wrap;
+    }
+    .band-item {
+      display:flex; align-items:center; gap:10px;
+      color:rgba(255,255,255,0.85); font-size:0.85rem; font-weight:500;
+    }
+    .band-dot { width:6px; height:6px; border-radius:50%; background:var(--dorado); flex-shrink:0; }
+
+    /* ── SECCIONES ── */
+    .section {
+      padding: 90px 6%;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-full {
+      padding: 90px 6%;
+    }
+
+    .eyebrow {
+      font-size:0.72rem; font-weight:600;
+      letter-spacing:0.16em; text-transform:uppercase;
+      color:var(--verde); margin-bottom:0.75rem;
+      display:flex; align-items:center; gap:8px;
+    }
+    .eyebrow::before {
+      content:''; width:24px; height:2px; background:var(--dorado); flex-shrink:0;
+    }
+
+    h2 {
+      font-family:'Merriweather', serif;
+      font-size:clamp(1.8rem, 3.5vw, 2.8rem);
+      font-weight:900; color:var(--marino);
+      line-height:1.2; margin-bottom:1rem;
+    }
+
+    .section-lead {
+      font-size:1rem; color:var(--gris-texto);
+      max-width:600px; line-height:1.75;
+      margin-bottom:3.5rem;
+    }
+
+    /* ── QUÉ ES ── */
+    .que-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4rem; align-items:center;
+    }
+
+    .que-img-placeholder {
+      background:linear-gradient(135deg, #EFF6F6, #D4EDE9);
+      border-radius:20px;
+      aspect-ratio:4/3;
+      display:flex; align-items:center; justify-content:center;
+      position:relative; overflow:hidden;
+    }
+
+    .que-img-svg { width:70%; opacity:0.8; }
+
+    .que-content h2 { margin-bottom:1rem; }
+
+    .que-features { margin-top:2rem; display:flex; flex-direction:column; gap:1rem; }
+    .que-feature {
+      display:flex; gap:1rem; align-items:flex-start;
+    }
+    .que-feature-icon {
+      width:40px; height:40px; flex-shrink:0;
+      background:rgba(26,107,107,0.1);
+      border-radius:10px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.1rem;
+    }
+    .que-feature-text h4 {
+      font-size:0.95rem; font-weight:700;
+      color:var(--marino); margin-bottom:0.2rem;
+    }
+    .que-feature-text p {
+      font-size:0.87rem; color:var(--gris-texto); line-height:1.6;
+    }
+
+    /* ── BENEFICIOS ── */
+    .beneficios-section {
+      background:linear-gradient(180deg, var(--crema) 0%, #E8F4F4 100%);
+    }
+
+    .beneficios-inner {
+      max-width:1200px; margin:0 auto;
+      padding:90px 6%;
+    }
+
+    .beneficios-grid {
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1.5rem;
+    }
+
+    .beneficio-card {
+      background:var(--blanco);
+      border-radius:16px;
+      padding:2rem;
+      border:1px solid rgba(26,107,107,0.1);
+      transition:transform 0.3s, box-shadow 0.3s;
+      position:relative; overflow:hidden;
+    }
+
+    .beneficio-card::before {
+      content:'';
+      position:absolute; top:0; left:0; right:0; height:3px;
+      background:linear-gradient(90deg, var(--verde), var(--verde-mint));
+    }
+
+    .beneficio-card:hover {
+      transform:translateY(-5px);
+      box-shadow:0 12px 32px rgba(26,107,107,0.12);
+    }
+
+    .beneficio-icon {
+      width:52px; height:52px;
+      background:rgba(26,107,107,0.08);
+      border-radius:14px;
+      display:flex; align-items:center; justify-content:center;
+      font-size:1.5rem; margin-bottom:1.25rem;
+    }
+
+    .beneficio-title {
+      font-family:'Merriweather', serif;
+      font-size:1rem; font-weight:700;
+      color:var(--marino); margin-bottom:0.6rem;
+    }
+
+    .beneficio-text {
+      font-size:0.88rem; color:var(--gris-texto); line-height:1.65;
+    }
+
+    /* ── CONDICIONES ── */
+    .condiciones-grid {
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:1.25rem;
+    }
+
+    .condicion-pill {
+      background:var(--crema);
+      border:1px solid rgba(26,107,107,0.15);
+      border-radius:12px;
+      padding:1.25rem 1rem;
+      text-align:center;
+      transition:background 0.25s, border-color 0.25s;
+      cursor:default;
+    }
+
+    .condicion-pill:hover {
+      background:rgba(26,107,107,0.06);
+      border-color:var(--verde);
+    }
+
+    .condicion-emoji { font-size:1.5rem; display:block; margin-bottom:0.5rem; }
+    .condicion-nombre {
+      font-size:0.82rem; font-weight:600;
+      color:var(--marino); line-height:1.3;
+    }
+
+    /* ── PROCESO ── */
+    .proceso-section { background:var(--marino); }
+    .proceso-inner {
+      max-width:1200px; margin:0 auto; padding:90px 6%;
+    }
+    .proceso-inner .eyebrow { color:var(--dorado-claro); }
+    .proceso-inner .eyebrow::before { background:var(--dorado); }
+    .proceso-inner h2 { color:var(--blanco); }
+    .proceso-inner .section-lead { color:rgba(255,255,255,0.7); }
+
+    .proceso-steps {
+      display:grid;
+      grid-template-columns:repeat(4, 1fr);
+      gap:2rem; position:relative;
+    }
+
+    .proceso-steps::before {
+      content:'';
+      position:absolute; top:28px; left:10%; right:10%;
+      height:2px;
+      background:linear-gradient(90deg, var(--verde-mint), var(--dorado));
+      z-index:0;
+    }
+
+    .proceso-step { position:relative; z-index:1; text-align:center; }
+
+    .paso-num {
+      width:56px; height:56px;
+      border-radius:50%;
+      background:var(--verde);
+      border:3px solid var(--verde-mint);
+      display:flex; align-items:center; justify-content:center;
+      margin:0 auto 1.25rem;
+      font-family:'Merriweather', serif;
+      font-size:1.2rem; font-weight:900;
+      color:var(--blanco);
+      transition:transform 0.3s;
+    }
+
+    .proceso-step:hover .paso-num { transform:scale(1.1); }
+
+    .paso-title {
+      font-weight:700; font-size:0.9rem;
+      color:var(--blanco); margin-bottom:0.5rem;
+    }
+
+    .paso-desc {
+      font-size:0.82rem; color:rgba(255,255,255,0.65); line-height:1.6;
+    }
+
+    /* ── EQUINOTERAPIA EXPLAINER ── */
+    .explainer-grid {
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:4rem; align-items:center;
+    }
+
+    .explainer-visual {
+      position:relative;
+    }
+
+    .explainer-card-main {
+      background:var(--crema);
+      border-radius:20px;
+      padding:3rem;
+      display:flex; flex-direction:column;
+      align-items:center; text-align:center;
+      border:1px solid rgba(26,107,107,0.1);
+    }
+
+    .explainer-logo { width:180px; margin-bottom:1.5rem; }
+
+    .explainer-quote {
+      font-family:'Merriweather', serif;
+      font-size:1.1rem; font-style:italic;
+      color:var(--marino); line-height:1.6;
+    }
+
+    .explainer-autor {
+      margin-top:1rem;
+      font-size:0.78rem; color:var(--verde);
+      font-weight:600; letter-spacing:0.08em;
+      text-transform:uppercase;
+    }
+
+    .explainer-content h2 { margin-bottom:1rem; }
+
+    .explainer-list {
+      list-style:none; margin-top:1.5rem;
+      display:flex; flex-direction:column; gap:0.75rem;
+    }
+
+    .explainer-list li {
+      display:flex; gap:0.75rem; align-items:flex-start;
+      font-size:0.92rem; color:var(--gris-texto); line-height:1.6;
+    }
+
+    .check {
+      width:22px; height:22px; flex-shrink:0;
+      background:var(--verde);
+      border-radius:50%;
+      display:flex; align-items:center; justify-content:center;
+      color:white; font-size:0.7rem; margin-top:2px;
+    }
+
+    /* ── CONTACTO / CTA ── */
+    .cta-section {
+      background:linear-gradient(135deg, var(--verde) 0%, var(--verde-claro) 50%, #2AACAC 100%);
+      padding:100px 6%;
+      text-align:center;
+      position:relative; overflow:hidden;
+    }
+
+    .cta-section::before {
+      content:'';
+      position:absolute; top:-100px; right:-100px;
+      width:400px; height:400px;
+      background:rgba(255,255,255,0.05); border-radius:50%;
+    }
+
+    .cta-section::after {
+      content:'';
+      position:absolute; bottom:-120px; left:-80px;
+      width:350px; height:350px;
+      background:rgba(0,0,0,0.05); border-radius:50%;
+    }
+
+    .cta-inner { position:relative; z-index:1; max-width:700px; margin:0 auto; }
+
+    .cta-section .eyebrow { color:rgba(255,255,255,0.75); justify-content:center; }
+    .cta-section .eyebrow::before { background:var(--dorado); }
+
+    .cta-section h2 {
+      color:var(--blanco); font-size:clamp(2rem, 4vw, 3rem);
+      margin-bottom:1rem;
+    }
+
+    .cta-section p {
+      color:rgba(255,255,255,0.85); font-size:1.05rem;
+      line-height:1.7; margin-bottom:2.5rem;
+    }
+
+    .cta-actions { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+
+    .btn-white {
+      background:var(--blanco); color:var(--verde);
+      padding:0.9rem 2.25rem; border-radius:100px;
+      font-size:0.95rem; font-weight:700;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      transition:transform 0.2s, box-shadow 0.2s;
+      box-shadow:0 4px 20px rgba(0,0,0,0.15);
+    }
+    .btn-white:hover { transform:translateY(-2px); box-shadow:0 8px 28px rgba(0,0,0,0.2); }
+
+    .btn-outline-white {
+      background:transparent; color:var(--blanco);
+      padding:0.9rem 2.25rem; border-radius:100px;
+      font-size:0.95rem; font-weight:600;
+      text-decoration:none; display:inline-flex; align-items:center; gap:8px;
+      border:2px solid rgba(255,255,255,0.5);
+      transition:border-color 0.25s, background 0.25s;
+    }
+    .btn-outline-white:hover { border-color:white; background:rgba(255,255,255,0.1); }
+
+    /* ── CONTACTO INFO ── */
+    .contacto-grid {
+      display:grid;
+      grid-template-columns:repeat(3, 1fr);
+      gap:1.5rem; margin-top:3rem;
+    }
+
+    .contacto-card {
+      background:var(--crema); border-radius:16px; padding:2rem;
+      text-align:center;
+      border:1px solid var(--gris-borde);
+      transition:border-color 0.25s;
+    }
+    .contacto-card:hover { border-color:var(--verde); }
+    .contacto-icon { font-size:1.75rem; margin-bottom:0.75rem; display:block; }
+    .contacto-title { font-weight:700; color:var(--marino); margin-bottom:0.4rem; font-size:0.95rem; }
+    .contacto-data { font-size:0.88rem; color:var(--gris-texto); line-height:1.5; }
+    .contacto-link { color:var(--verde); text-decoration:none; font-weight:600; }
+    .contacto-link:hover { text-decoration:underline; }
+
+    /* ── FOOTER ── */
+    footer {
+      background:var(--negro);
+      padding:3rem 6%;
+      border-top:3px solid var(--verde);
+    }
+
+    .footer-inner {
+      max-width:1200px; margin:0 auto;
+      display:flex; align-items:center; justify-content:space-between;
+      flex-wrap:wrap; gap:2rem;
+    }
+
+    .footer-logo { display:flex; align-items:center; gap:12px; text-decoration:none; }
+    .footer-logo svg { width:44px; height:44px; }
+    .footer-brand { font-family:'Merriweather', serif; font-size:1rem; font-weight:700; color:var(--blanco); }
+    .footer-sub { font-size:0.68rem; color:var(--verde-mint); font-weight:600; letter-spacing:0.1em; text-transform:uppercase; }
+
+    .footer-links { display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .footer-links a { color:rgba(255,255,255,0.5); font-size:0.82rem; text-decoration:none; transition:color 0.2s; }
+    .footer-links a:hover { color:var(--verde-mint); }
+
+    .footer-copy { color:rgba(255,255,255,0.3); font-size:0.78rem; }
+
+    /* ── SCROLL REVEAL ── */
+    .reveal {
+      opacity:0; transform:translateY(28px);
+      transition:opacity 0.65s ease, transform 0.65s ease;
+    }
+    .reveal.visible { opacity:1; transform:translateY(0); }
+    .reveal-delay-1 { transition-delay:0.1s; }
+    .reveal-delay-2 { transition-delay:0.2s; }
+    .reveal-delay-3 { transition-delay:0.3s; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:900px) {
+      .hero { grid-template-columns:1fr; text-align:center; }
+      .hero-desc { margin-left:auto; margin-right:auto; }
+      .hero-actions { justify-content:center; }
+      .hero-trust { justify-content:center; }
+      .que-grid, .explainer-grid { grid-template-columns:1fr; gap:2rem; }
+      .beneficios-grid { grid-template-columns:1fr 1fr; }
+      .condiciones-grid { grid-template-columns:repeat(2, 1fr); }
+      .proceso-steps { grid-template-columns:1fr 1fr; }
+      .proceso-steps::before { display:none; }
+      .contacto-grid { grid-template-columns:1fr; }
+      .nav-links { display:none; }
+      .hamburger { display:flex; }
+    }
+
+    @media (max-width:560px) {
+      .beneficios-grid { grid-template-columns:1fr; }
+      .condiciones-grid { grid-template-columns:repeat(2, 1fr); }
+      .band { gap:1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ── -->
+<nav id="nav">
+  <a class="nav-logo" href="#">
+    <!-- Logo SVG estilo imagen 3: caballo + figura + laureles + estrella -->
+    <svg class="nav-logo-svg" viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Círculo exterior dorado -->
+      <circle cx="60" cy="62" r="44" stroke="#D4A843" stroke-width="2" fill="none"/>
+      <!-- Círculo interior verde -->
+      <circle cx="60" cy="62" r="38" stroke="#1A6B6B" stroke-width="1.5" fill="none"/>
+      <!-- Círculo relleno suave -->
+      <circle cx="60" cy="62" r="36" fill="rgba(26,107,107,0.04)"/>
+
+      <!-- Laureles izquierda -->
+      <g stroke="#D4A843" stroke-width="1" fill="none">
+        <ellipse cx="18" cy="55" rx="5" ry="2.5" transform="rotate(-60 18 55)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="13" cy="62" rx="5" ry="2.5" transform="rotate(-55 13 62)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="11" cy="70" rx="5" ry="2.5" transform="rotate(-45 11 70)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="13" cy="78" rx="5" ry="2.5" transform="rotate(-35 13 78)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="19" cy="84" rx="5" ry="2.5" transform="rotate(-20 19 84)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="23" cy="47" rx="4.5" ry="2.2" transform="rotate(-70 23 47)" stroke-width="1.2" fill="#D4A843" opacity="0.7"/>
+      </g>
+      <!-- Laureles derecha -->
+      <g stroke="#D4A843" stroke-width="1" fill="none">
+        <ellipse cx="102" cy="55" rx="5" ry="2.5" transform="rotate(60 102 55)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="107" cy="62" rx="5" ry="2.5" transform="rotate(55 107 62)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="109" cy="70" rx="5" ry="2.5" transform="rotate(45 109 70)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="107" cy="78" rx="5" ry="2.5" transform="rotate(35 107 78)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="101" cy="84" rx="5" ry="2.5" transform="rotate(20 101 84)" stroke-width="1.2" fill="#D4A843" opacity="0.8"/>
+        <ellipse cx="97" cy="47" rx="4.5" ry="2.2" transform="rotate(70 97 47)" stroke-width="1.2" fill="#D4A843" opacity="0.7"/>
+      </g>
+
+      <!-- Estrella superior -->
+      <polygon points="60,10 62.2,16.5 69,16.5 63.5,20.5 65.7,27 60,23 54.3,27 56.5,20.5 51,16.5 57.8,16.5" fill="#D4A843"/>
+
+      <!-- Caballo (trazo estilo imagen 3 - lineal, elegante) -->
+      <!-- Cuerpo -->
+      <path d="M38 75 Q36 65 40 58 Q44 51 52 48 Q58 46 63 48 Q70 50 72 56 Q74 62 70 68 Q66 74 60 76 Q52 78 44 77 Z" fill="#1B3A6E" stroke="#1A6B6B" stroke-width="0.5"/>
+      <!-- Cuello y cabeza -->
+      <path d="M63 48 Q68 44 72 40 Q75 37 76 35 Q77 32 75 31 Q73 30 71 32 Q70 34 70 36 Q68 38 66 39 Q64 40 63 42 L63 48Z" fill="#1B3A6E" stroke="#1A6B6B" stroke-width="0.5"/>
+      <!-- Hocico -->
+      <path d="M75 31 Q78 30 79 32 Q79 34 77 35 Q75 35 74 33Z" fill="#1B3A6E"/>
+      <!-- Crin -->
+      <path d="M71 32 Q67 35 64 38 Q62 40 62 44" stroke="#1A6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M70 34 Q67 37 65 40 Q63 42 63 46" stroke="#2A9090" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <!-- Cola -->
+      <path d="M38 75 Q33 74 30 70 Q28 65 30 60 Q32 56 35 58" stroke="#1A6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M38 74 Q34 72 32 68 Q31 64 33 61" stroke="#2A9090" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <!-- Patas delanteras -->
+      <path d="M60 76 L58 82 L57 88" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M65 75 L66 81 L65 88" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Pata trasera levantada (movimiento) -->
+      <path d="M44 77 L41 83 L39 90" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <path d="M50 77 L49 83 L50 90" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round" fill="none"/>
+      <!-- Ojo -->
+      <circle cx="74" cy="34" r="1.2" fill="#2A9090"/>
+
+      <!-- Figura humana (niño/a, brazos abiertos, estilo imagen 3) -->
+      <!-- Cabeza -->
+      <circle cx="83" cy="64" r="4" fill="#1A6B6B"/>
+      <!-- Cabello colita -->
+      <path d="M86 61 Q90 60 90 63" stroke="#1A6B6B" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <!-- Cuerpo -->
+      <path d="M83 68 L83 80" stroke="#1A6B6B" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Brazos abiertos arriba -->
+      <path d="M83 70 L76 65" stroke="#1A6B6B" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M83 70 L90 65" stroke="#1A6B6B" stroke-width="2.5" stroke-linecap="round"/>
+      <!-- Piernas -->
+      <path d="M83 80 L79 90" stroke="#1A6B6B" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M83 80 L87 90" stroke="#1A6B6B" stroke-width="2.5" stroke-linecap="round"/>
+
+      <!-- Línea ondulada base -->
+      <path d="M22 92 Q40 87 60 90 Q80 93 98 88" stroke="#D4A843" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M24 95 Q42 90 60 93 Q80 96 96 91" stroke="#1A6B6B" stroke-width="1" fill="none" stroke-linecap="round" opacity="0.4"/>
+    </svg>
+    <div class="nav-brand-text">
+      <span class="nav-brand-main">Rancho El Anhelo</span>
+      <span class="nav-brand-sub">Equinoterapia para Tod@s</span>
+    </div>
+  </a>
+
+  <ul class="nav-links">
+    <li><a href="#que-es">¿Qué es?</a></li>
+    <li><a href="#beneficios">Beneficios</a></li>
+    <li><a href="#condiciones">Condiciones</a></li>
+    <li><a href="#proceso">Proceso</a></li>
+    <li><a href="#contacto">Contacto</a></li>
+    <li><a href="#contacto" class="nav-cta">Solicitar sesión</a></li>
+  </ul>
+
+  <button class="hamburger" aria-label="Menú" onclick="toggleMenu()">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-eyebrow">
+      <div class="hero-eyebrow-dot"></div>
+      Fundación Rancho El Anhelo · A.C.
+    </div>
+
+    <h1>Equinoterapia<br/><em>que transforma</em><br/>vidas.</h1>
+
+    <p class="hero-desc">
+      El caballo como puente entre el cuerpo y el alma. Ofrecemos terapia asistida con equinos para niños, jóvenes y adultos que buscan avanzar, sanar y descubrirse.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#contacto" class="btn-primary">
+        Solicitar una sesión
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <a href="#que-es" class="btn-secondary">
+        Conocer más
+      </a>
+    </div>
+
+    <div class="hero-trust">
+      <div class="trust-item">
+        <span class="trust-num">72</span>
+        <span class="trust-label">Equinos certificados</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">+15</span>
+        <span class="trust-label">Años de experiencia</span>
+      </div>
+      <div class="trust-sep"></div>
+      <div class="trust-item">
+        <span class="trust-num">100%</span>
+        <span class="trust-label">Supervisión profesional</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <!-- Logo grande animado -->
+    <svg class="logo-grande" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Fondo sutil -->
+      <circle cx="150" cy="155" r="125" fill="rgba(26,107,107,0.04)" stroke="rgba(26,107,107,0.08)" stroke-width="1"/>
+
+      <!-- Círculo exterior dorado grueso -->
+      <circle cx="150" cy="155" r="118" stroke="#D4A843" stroke-width="3" fill="none"/>
+      <!-- Círculo interior verde-teal -->
+      <circle cx="150" cy="155" r="107" stroke="#1A6B6B" stroke-width="2" fill="none"/>
+      <!-- Círculo relleno -->
+      <circle cx="150" cy="155" r="104" fill="rgba(239,246,246,0.6)"/>
+
+      <!-- Laureles izquierda (más detallados) -->
+      <g fill="#D4A843" opacity="0.9">
+        <ellipse cx="40" cy="120" rx="12" ry="5.5" transform="rotate(-65 40 120)"/>
+        <ellipse cx="31" cy="138" rx="12" ry="5.5" transform="rotate(-55 31 138)"/>
+        <ellipse cx="27" cy="158" rx="12" ry="5.5" transform="rotate(-42 27 158)"/>
+        <ellipse cx="29" cy="178" rx="12" ry="5.5" transform="rotate(-28 29 178)"/>
+        <ellipse cx="37" cy="196" rx="12" ry="5.5" transform="rotate(-14 37 196)"/>
+        <ellipse cx="49" cy="208" rx="11" ry="5" transform="rotate(0 49 208)"/>
+        <ellipse cx="50" cy="103" rx="10" ry="4.5" transform="rotate(-75 50 103)"/>
+      </g>
+      <!-- Laureles derecha -->
+      <g fill="#D4A843" opacity="0.9">
+        <ellipse cx="260" cy="120" rx="12" ry="5.5" transform="rotate(65 260 120)"/>
+        <ellipse cx="269" cy="138" rx="12" ry="5.5" transform="rotate(55 269 138)"/>
+        <ellipse cx="273" cy="158" rx="12" ry="5.5" transform="rotate(42 273 158)"/>
+        <ellipse cx="271" cy="178" rx="12" ry="5.5" transform="rotate(28 271 178)"/>
+        <ellipse cx="263" cy="196" rx="12" ry="5.5" transform="rotate(14 263 196)"/>
+        <ellipse cx="251" cy="208" rx="11" ry="5" transform="rotate(0 251 208)"/>
+        <ellipse cx="250" cy="103" rx="10" ry="4.5" transform="rotate(75 250 103)"/>
+      </g>
+
+      <!-- Tallos laureles -->
+      <path d="M60 210 Q55 200 50 185 Q46 168 47 148 Q48 128 55 110" stroke="#D4A843" stroke-width="1.5" fill="none" opacity="0.5"/>
+      <path d="M240 210 Q245 200 250 185 Q254 168 253 148 Q252 128 245 110" stroke="#D4A843" stroke-width="1.5" fill="none" opacity="0.5"/>
+
+      <!-- Estrella superior -->
+      <polygon points="150,25 155.5,41.5 173,41.5 159,51.5 164.5,68 150,58 135.5,68 141,51.5 127,41.5 144.5,41.5"
+               fill="#D4A843" stroke="#E8C97A" stroke-width="0.5"/>
+
+      <!-- CABALLO (trazo limpio moderno estilo imagen 3) -->
+      <!-- Cuerpo principal -->
+      <path d="M85 185 Q80 165 86 150 Q94 133 110 126 Q125 120 138 122 Q155 124 165 135 Q175 146 172 162 Q169 178 155 185 Q138 192 115 190 Z"
+            fill="#1B3A6E" stroke="#1A6B6B" stroke-width="1"/>
+      <!-- Efecto teal en cuerpo -->
+      <path d="M100 130 Q112 124 128 124 Q144 124 155 132 Q165 140 165 152"
+            stroke="#2A9090" stroke-width="3" fill="none" opacity="0.4" stroke-linecap="round"/>
+
+      <!-- Cuello -->
+      <path d="M155 135 Q162 125 168 115 Q174 105 175 97 Q176 89 172 86 Q167 83 162 87 Q158 91 158 98 Q156 105 152 110 Q148 115 148 122 L155 135Z"
+            fill="#1B3A6E" stroke="#1A6B6B" stroke-width="0.8"/>
+      <!-- Teal en cuello -->
+      <path d="M168 108 Q165 100 162 93 Q160 88 163 86" stroke="#2A9090" stroke-width="2.5" fill="none" opacity="0.5" stroke-linecap="round"/>
+
+      <!-- Cabeza -->
+      <path d="M172 86 Q180 82 185 86 Q189 90 187 96 Q184 101 178 101 Q172 100 170 95 Q169 90 172 86Z"
+            fill="#1B3A6E"/>
+      <!-- Hocico -->
+      <path d="M187 92 Q192 90 193 94 Q193 98 189 99 Q186 98 185 95Z" fill="#243E6E"/>
+      <!-- Ollares -->
+      <ellipse cx="190" cy="95" rx="1.5" ry="1" fill="#1A6B6B" opacity="0.6"/>
+      <!-- Ojo -->
+      <circle cx="182" cy="89" r="2.5" fill="#2A9090"/>
+      <circle cx="183" cy="88" r="1" fill="white"/>
+      <!-- Oreja -->
+      <polygon points="175,82 179,76 183,82" fill="#1B3A6E" stroke="#1A6B6B" stroke-width="0.5"/>
+
+      <!-- Crin (teal degradado, fluida) -->
+      <path d="M172 86 Q165 90 160 96 Q155 102 152 110 Q150 116 150 122"
+            stroke="#1A6B6B" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M170 88 Q163 93 158 100 Q154 107 153 115 Q152 119 152 123"
+            stroke="#2A9090" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M168 90 Q162 96 157 103 Q154 109 153 117"
+            stroke="#3DBDB3" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+
+      <!-- Cola (fluida, larga) -->
+      <path d="M85 185 Q76 182 70 173 Q63 162 65 149 Q67 138 74 132 Q80 127 85 132"
+            stroke="#1A6B6B" stroke-width="5" fill="none" stroke-linecap="round"/>
+      <path d="M84 183 Q77 178 72 168 Q67 157 70 145 Q73 135 80 131"
+            stroke="#2A9090" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.6"/>
+      <path d="M85 180 Q79 173 75 163 Q72 153 74 143"
+            stroke="#3DBDB3" stroke-width="1.2" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Patas (movimiento trotando) -->
+      <!-- Delantera derecha (levantada y doblada) -->
+      <path d="M152 185 L150 200 L148 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <path d="M152 185 L153 200 L152 215" stroke="#1A6B6B" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.3"/>
+      <!-- Delantera izquierda (al frente, levantada) -->
+      <path d="M138 188 L136 196 Q133 205 130 212" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- Trasera derecha -->
+      <path d="M108 189 L106 200 L107 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+      <!-- Trasera izquierda (levantada, trotando) -->
+      <path d="M95 187 L92 197 Q89 207 87 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+
+      <!-- Pezuñas -->
+      <rect x="145" y="214" width="8" height="4" rx="2" fill="#1B3A6E"/>
+      <rect x="126" y="211" width="8" height="4" rx="2" fill="#1B3A6E"/>
+      <rect x="104" y="214" width="8" height="4" rx="2" fill="#1B3A6E"/>
+      <rect x="83" y="214" width="8" height="4" rx="2" fill="#1B3A6E"/>
+
+      <!-- FIGURA HUMANA (niña, brazos extendidos celebrando) -->
+      <!-- Cabeza -->
+      <circle cx="202" cy="158" r="11" fill="#1A6B6B"/>
+      <!-- Cabello (colita) -->
+      <path d="M211 152 Q220 148 222 155 Q221 160 214 160" stroke="#145757" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Cara sonriente -->
+      <path d="M198 159 Q202 162 206 159" stroke="white" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+      <circle cx="199" cy="156" r="1.2" fill="white"/>
+      <circle cx="205" cy="156" r="1.2" fill="white"/>
+
+      <!-- Torso con camisa verde -->
+      <path d="M202 169 L202 192" stroke="#1A6B6B" stroke-width="7" stroke-linecap="round"/>
+      <path d="M202 172 Q196 176 192 182" stroke="#1A6B6B" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M202 172 Q210 176 216 182" stroke="#1A6B6B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+      <!-- Brazos extendidos hacia arriba (emoción) -->
+      <path d="M202 172 L188 158" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M202 172 L218 160" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- Manos abiertas -->
+      <circle cx="186" cy="156" r="3.5" fill="#1A6B6B"/>
+      <circle cx="220" cy="158" r="3.5" fill="#1A6B6B"/>
+
+      <!-- Piernas (corriendo/saltando) -->
+      <path d="M202 192 L195 210" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <path d="M202 192 L210 210" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+      <!-- Pies -->
+      <path d="M195 210 L188 212" stroke="#1A6B6B" stroke-width="4" stroke-linecap="round" fill="none"/>
+      <path d="M210 210 L218 213" stroke="#1A6B6B" stroke-width="4" stroke-linecap="round" fill="none"/>
+
+      <!-- Líneas onduladas base (terreno) -->
+      <path d="M55 225 Q100 218 150 222 Q200 226 245 218"
+            stroke="#D4A843" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+      <path d="M58 231 Q103 224 150 228 Q198 232 242 224"
+            stroke="#1A6B6B" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.4"/>
+
+      <!-- Texto FUNDACIÓN -->
+      <text x="150" y="262" text-anchor="middle" font-family="'Inter', sans-serif"
+            font-size="10" font-weight="600" letter-spacing="3" fill="#1B3A6E" opacity="0.7">FUNDACIÓN</text>
+      <!-- Texto RANCHO EL ANHELO -->
+      <text x="150" y="278" text-anchor="middle" font-family="'Merriweather', serif"
+            font-size="13" font-weight="900" letter-spacing="1" fill="#1B3A6E">RANCHO EL ANHELO</text>
+      <!-- Equinoterapia para tod@s -->
+      <text x="150" y="292" text-anchor="middle" font-family="'Inter', sans-serif"
+            font-size="8" font-weight="500" letter-spacing="2" fill="#1A6B6B">EQUINOTERAPIA PARA TOD@S</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ── BANDA ── -->
+<div class="band">
+  <div class="band-item"><div class="band-dot"></div> Supervisión veterinaria profesional</div>
+  <div class="band-item"><div class="band-dot"></div> Kinesiólogos certificados</div>
+  <div class="band-item"><div class="band-dot"></div> Programa personalizado para cada paciente</div>
+  <div class="band-item"><div class="band-dot"></div> Instalaciones de primer nivel</div>
+</div>
+
+<!-- ── QUÉ ES ── -->
+<div id="que-es" style="background:var(--blanco); padding:90px 6%;">
+  <div style="max-width:1200px; margin:0 auto;" class="reveal">
+    <div class="que-grid">
+      <div class="que-img-placeholder">
+        <!-- Ilustración equinoterapia -->
+        <svg class="que-img-svg" viewBox="0 0 320 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <!-- Caballo caminando con jinete -->
+          <ellipse cx="160" cy="160" rx="85" ry="45" fill="#1B3A6E" opacity="0.9"/>
+          <!-- Patas -->
+          <line x1="105" y1="200" x2="100" y2="230" stroke="#1B3A6E" stroke-width="10" stroke-linecap="round"/>
+          <line x1="125" y1="200" x2="120" y2="230" stroke="#1B3A6E" stroke-width="10" stroke-linecap="round"/>
+          <line x1="190" y1="198" x2="195" y2="228" stroke="#1B3A6E" stroke-width="10" stroke-linecap="round"/>
+          <line x1="210" y1="196" x2="218" y2="225" stroke="#1B3A6E" stroke-width="10" stroke-linecap="round"/>
+          <!-- Cuello caballo -->
+          <path d="M218 150 Q228 135 235 122 Q240 112 236 105 Q230 98 222 105 Q218 112 220 120 Q218 130 215 140Z" fill="#1B3A6E"/>
+          <!-- Cabeza -->
+          <ellipse cx="232" cy="102" rx="12" ry="9" fill="#1B3A6E" transform="rotate(-20 232 102)"/>
+          <!-- Crin teal -->
+          <path d="M230 102 Q224 110 220 120 Q218 130 218 140" stroke="#2A9090" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Cola -->
+          <path d="M82 155 Q68 148 62 138 Q58 126 64 116" stroke="#2A9090" stroke-width="6" fill="none" stroke-linecap="round"/>
+          <!-- Jinete (niño con casco) -->
+          <circle cx="175" cy="110" r="18" fill="#D4A843"/>
+          <!-- Casco -->
+          <path d="M158 110 Q160 90 175 88 Q190 90 192 110Z" fill="#1B3A6E"/>
+          <rect x="156" y="110" width="38" height="5" rx="2.5" fill="#1B3A6E"/>
+          <!-- Cara -->
+          <path d="M170 116 Q175 120 180 116" stroke="white" stroke-width="2" fill="none" stroke-linecap="round"/>
+          <!-- Cuerpo jinete -->
+          <ellipse cx="175" cy="138" rx="16" ry="18" fill="#2A9090"/>
+          <!-- Brazos -->
+          <line x1="160" y1="130" x2="148" y2="145" stroke="#2A9090" stroke-width="6" stroke-linecap="round"/>
+          <line x1="190" y1="130" x2="202" y2="145" stroke="#2A9090" stroke-width="6" stroke-linecap="round"/>
+          <!-- Terapeuta al lado -->
+          <circle cx="80" cy="168" r="12" fill="#D4A843"/>
+          <line x1="80" y1="180" x2="80" y2="215" stroke="#1A6B6B" stroke-width="6" stroke-linecap="round"/>
+          <line x1="80" y1="190" x2="68" y2="205" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round"/>
+          <line x1="80" y1="190" x2="105" y2="180" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round"/>
+          <line x1="80" y1="215" x2="72" y2="232" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round"/>
+          <line x1="80" y1="215" x2="88" y2="232" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round"/>
+          <!-- Pasto -->
+          <path d="M20 235 Q80 228 160 232 Q240 236 300 230" stroke="#1A6B6B" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.5"/>
+          <path d="M20 240 Q80 233 160 237 Q240 241 300 235" stroke="#D4A843" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+        </svg>
+      </div>
+
+      <div class="que-content">
+        <p class="eyebrow">¿Qué es la equinoterapia?</p>
+        <h2>Una terapia donde el caballo es el gran maestro.</h2>
+        <p style="color:var(--gris-texto); line-height:1.75; margin-top:1rem; font-size:0.97rem;">
+          La equinoterapia es una intervención terapéutica que aprovecha el movimiento tridimensional del caballo para estimular el sistema nervioso, desarrollar el equilibrio, fortalecer vínculos emocionales y mejorar la comunicación. No es solo montar a caballo — es una experiencia completa que involucra cuerpo, mente y emociones.
+        </p>
+
+        <div class="que-features">
+          <div class="que-feature">
+            <div class="que-feature-icon">🧠</div>
+            <div class="que-feature-text">
+              <h4>Estimulación neurológica</h4>
+              <p>El movimiento del caballo genera entre 90 y 110 impulsos por minuto que activan el sistema nervioso central del paciente.</p>
+            </div>
+          </div>
+          <div class="que-feature">
+            <div class="que-feature-icon">❤️</div>
+            <div class="que-feature-text">
+              <h4>Vínculo emocional</h4>
+              <p>El caballo no juzga. Su presencia crea un espacio de confianza único que facilita el desarrollo emocional y social.</p>
+            </div>
+          </div>
+          <div class="que-feature">
+            <div class="que-feature-icon">🧘</div>
+            <div class="que-feature-text">
+              <h4>Bienestar integral</h4>
+              <p>Mejoras en postura, tono muscular, atención, lenguaje y autoestima — todo en un entorno natural y seguro.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── BENEFICIOS ── -->
+<div class="beneficios-section" id="beneficios">
+  <div class="beneficios-inner reveal">
+    <p class="eyebrow">Beneficios comprobados</p>
+    <h2>Lo que cambia con cada sesión</h2>
+    <p class="section-lead">Resultados documentados por profesionales de salud en pacientes de todas las edades y condiciones.</p>
+
+    <div class="beneficios-grid">
+      <div class="beneficio-card reveal reveal-delay-1">
+        <div class="beneficio-icon">⚡</div>
+        <div class="beneficio-title">Desarrollo motor y postural</div>
+        <p class="beneficio-text">El movimiento rítmico del caballo mejora el equilibrio, la coordinación y el tono muscular de forma natural, sin percibirse como ejercicio terapéutico.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-2">
+        <div class="beneficio-icon">💬</div>
+        <div class="beneficio-title">Comunicación y lenguaje</div>
+        <p class="beneficio-text">La interacción con el caballo estimula áreas del cerebro relacionadas con el habla y la expresión, con resultados notables en pacientes con autismo y TEL.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-3">
+        <div class="beneficio-icon">🌱</div>
+        <div class="beneficio-title">Autoestima y confianza</div>
+        <p class="beneficio-text">Lograr comunicarse y guiar a un ser de 500 kg genera un impacto profundo en la percepción de capacidad personal y en la seguridad emocional.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-1">
+        <div class="beneficio-icon">🤝</div>
+        <div class="beneficio-title">Habilidades sociales</div>
+        <p class="beneficio-text">Las sesiones grupales fomentan la empatía, el trabajo en equipo y la consciencia del otro, fundamentales para la vida cotidiana.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-2">
+        <div class="beneficio-icon">🎯</div>
+        <div class="beneficio-title">Atención y concentración</div>
+        <p class="beneficio-text">Estar presente con el caballo exige foco total. Esto se traduce en mejoras sostenidas en la concentración dentro y fuera de la sesión.</p>
+      </div>
+      <div class="beneficio-card reveal reveal-delay-3">
+        <div class="beneficio-icon">🕊️</div>
+        <div class="beneficio-title">Reducción de ansiedad</div>
+        <p class="beneficio-text">El contacto con el caballo reduce los niveles de cortisol y activa la oxitocina — la hormona del bienestar y la conexión.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONDICIONES ── -->
+<div id="condiciones" style="background:var(--blanco); padding:90px 6%;">
+  <div style="max-width:1200px; margin:0 auto;" class="reveal">
+    <p class="eyebrow">¿Quién puede beneficiarse?</p>
+    <h2>Equinoterapia para tod@s</h2>
+    <p class="section-lead">Trabajamos con personas de todas las edades. Nuestros terapeutas diseñan un programa personalizado según las necesidades de cada paciente.</p>
+
+    <div class="condiciones-grid">
+      <div class="condicion-pill"><span class="condicion-emoji">🧩</span><div class="condicion-nombre">Trastorno del Espectro Autista</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">⚡</span><div class="condicion-nombre">Parálisis Cerebral</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">🌀</span><div class="condicion-nombre">TDAH</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">🦽</span><div class="condicion-nombre">Discapacidad motora</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">💭</span><div class="condicion-nombre">Síndrome de Down</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">🗣️</span><div class="condicion-nombre">Trastornos del lenguaje</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">😔</span><div class="condicion-nombre">Ansiedad y depresión</div></div>
+      <div class="condicion-pill"><span class="condicion-emoji">🌱</span><div class="condicion-nombre">Desarrollo personal</div></div>
+    </div>
+
+    <p style="margin-top:2rem; font-size:0.85rem; color:var(--gris-suave); text-align:center; font-style:italic;">
+      ¿No ves tu caso aquí? Contáctanos — evaluamos cada situación de forma individual y sin compromiso.
+    </p>
+  </div>
+</div>
+
+<!-- ── PROCESO ── -->
+<div class="proceso-section" id="proceso">
+  <div class="proceso-inner reveal">
+    <p class="eyebrow">Cómo funciona</p>
+    <h2>Tu primera sesión, paso a paso</h2>
+    <p class="section-lead">Un proceso claro y sencillo para que puedas comenzar con tranquilidad.</p>
+
+    <div class="proceso-steps">
+      <div class="proceso-step reveal reveal-delay-1">
+        <div class="paso-num">1</div>
+        <div class="paso-title">Primer contacto</div>
+        <p class="paso-desc">Nos escribes o llamas. Platicamos brevemente sobre el paciente y sus necesidades.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-2">
+        <div class="paso-num">2</div>
+        <div class="paso-title">Evaluación inicial</div>
+        <p class="paso-desc">Nuestro equipo profesional realiza una valoración personalizada sin costo.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-3">
+        <div class="paso-num">3</div>
+        <div class="paso-title">Plan terapéutico</div>
+        <p class="paso-desc">Diseñamos un programa a medida: frecuencia, objetivos y metodología para tu caso.</p>
+      </div>
+      <div class="proceso-step reveal reveal-delay-3">
+        <div class="paso-num">4</div>
+        <div class="paso-title">¡Comenzamos!</div>
+        <p class="paso-desc">La primera sesión en el rancho, conociendo al equino asignado y al equipo terapéutico.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── EXPLAINER CON LOGO ── -->
+<div style="background:var(--blanco); padding:90px 6%;">
+  <div style="max-width:1200px; margin:0 auto;" class="reveal">
+    <div class="explainer-grid">
+      <div class="explainer-visual">
+        <div class="explainer-card-main">
+          <svg class="explainer-logo" viewBox="0 0 300 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="150" cy="155" r="118" stroke="#D4A843" stroke-width="3" fill="none"/>
+            <circle cx="150" cy="155" r="107" stroke="#1A6B6B" stroke-width="2" fill="none"/>
+            <circle cx="150" cy="155" r="104" fill="rgba(239,246,246,0.6)"/>
+            <g fill="#D4A843" opacity="0.9">
+              <ellipse cx="40" cy="120" rx="12" ry="5.5" transform="rotate(-65 40 120)"/>
+              <ellipse cx="31" cy="138" rx="12" ry="5.5" transform="rotate(-55 31 138)"/>
+              <ellipse cx="27" cy="158" rx="12" ry="5.5" transform="rotate(-42 27 158)"/>
+              <ellipse cx="29" cy="178" rx="12" ry="5.5" transform="rotate(-28 29 178)"/>
+              <ellipse cx="37" cy="196" rx="12" ry="5.5" transform="rotate(-14 37 196)"/>
+              <ellipse cx="49" cy="208" rx="11" ry="5" transform="rotate(0 49 208)"/>
+              <ellipse cx="50" cy="103" rx="10" ry="4.5" transform="rotate(-75 50 103)"/>
+            </g>
+            <g fill="#D4A843" opacity="0.9">
+              <ellipse cx="260" cy="120" rx="12" ry="5.5" transform="rotate(65 260 120)"/>
+              <ellipse cx="269" cy="138" rx="12" ry="5.5" transform="rotate(55 269 138)"/>
+              <ellipse cx="273" cy="158" rx="12" ry="5.5" transform="rotate(42 273 158)"/>
+              <ellipse cx="271" cy="178" rx="12" ry="5.5" transform="rotate(28 271 178)"/>
+              <ellipse cx="263" cy="196" rx="12" ry="5.5" transform="rotate(14 263 196)"/>
+              <ellipse cx="251" cy="208" rx="11" ry="5" transform="rotate(0 251 208)"/>
+              <ellipse cx="250" cy="103" rx="10" ry="4.5" transform="rotate(75 250 103)"/>
+            </g>
+            <polygon points="150,25 155.5,41.5 173,41.5 159,51.5 164.5,68 150,58 135.5,68 141,51.5 127,41.5 144.5,41.5" fill="#D4A843"/>
+            <path d="M85 185 Q80 165 86 150 Q94 133 110 126 Q125 120 138 122 Q155 124 165 135 Q175 146 172 162 Q169 178 155 185 Q138 192 115 190 Z" fill="#1B3A6E" stroke="#1A6B6B" stroke-width="1"/>
+            <path d="M155 135 Q162 125 168 115 Q174 105 175 97 Q176 89 172 86 Q167 83 162 87 Q158 91 158 98 Q156 105 152 110 Q148 115 148 122 L155 135Z" fill="#1B3A6E"/>
+            <path d="M172 86 Q180 82 185 86 Q189 90 187 96 Q184 101 178 101 Q172 100 170 95 Q169 90 172 86Z" fill="#1B3A6E"/>
+            <path d="M172 86 Q165 90 160 96 Q155 102 152 110 Q150 116 150 122" stroke="#1A6B6B" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M170 88 Q163 93 158 100 Q154 107 153 115 Q152 119 152 123" stroke="#2A9090" stroke-width="3" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <path d="M85 185 Q76 182 70 173 Q63 162 65 149 Q67 138 74 132 Q80 127 85 132" stroke="#1A6B6B" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M152 185 L150 200 L148 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M138 188 L136 196 Q133 205 130 212" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M108 189 L106 200 L107 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <path d="M95 187 L92 197 Q89 207 87 215" stroke="#1B3A6E" stroke-width="6" stroke-linecap="round" fill="none"/>
+            <circle cx="202" cy="158" r="11" fill="#1A6B6B"/>
+            <path d="M202 169 L202 192" stroke="#1A6B6B" stroke-width="7" stroke-linecap="round"/>
+            <path d="M202 172 L188 158" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M202 172 L218 160" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M202 192 L195 210" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M202 192 L210 210" stroke="#1A6B6B" stroke-width="5" stroke-linecap="round" fill="none"/>
+            <path d="M55 225 Q100 218 150 222 Q200 226 245 218" stroke="#D4A843" stroke-width="2.5" fill="none" stroke-linecap="round" opacity="0.7"/>
+            <text x="150" y="262" text-anchor="middle" font-family="sans-serif" font-size="10" font-weight="600" letter-spacing="3" fill="#1B3A6E" opacity="0.7">FUNDACIÓN</text>
+            <text x="150" y="278" text-anchor="middle" font-family="serif" font-size="13" font-weight="900" letter-spacing="1" fill="#1B3A6E">RANCHO EL ANHELO</text>
+            <text x="150" y="292" text-anchor="middle" font-family="sans-serif" font-size="8" font-weight="500" letter-spacing="2" fill="#1A6B6B">EQUINOTERAPIA PARA TOD@S</text>
+          </svg>
+
+          <p class="explainer-quote">"El caballo no pregunta quién eres ni de dónde vienes. Solo responde a cómo te presentas en el momento."</p>
+          <div class="explainer-autor">— Equipo terapéutico, Rancho El Anhelo</div>
+        </div>
+      </div>
+
+      <div class="explainer-content">
+        <p class="eyebrow">Nuestra filosofía</p>
+        <h2>Cada persona llega con una historia. Cada caballo, con una enseñanza.</h2>
+        <p style="font-size:0.97rem; color:var(--gris-texto); line-height:1.75; margin-top:1rem;">
+          En Rancho El Anhelo creemos que la naturaleza cura. Nuestro trabajo es crear el espacio adecuado para que esa sanación suceda — con profesionalismo, respeto y genuino cuidado hacia cada paciente y cada equino.
+        </p>
+
+        <ul class="explainer-list">
+          <li><div class="check">✓</div> 72 equinos seleccionados por temperamento y aptitud terapéutica</li>
+          <li><div class="check">✓</div> Kinesiólogos y médicos veterinarios presentes en cada sesión</li>
+          <li><div class="check">✓</div> Instalaciones con acceso universal y protocolos de seguridad</li>
+          <li><div class="check">✓</div> Programa de seguimiento mensual para medir avances</li>
+          <li><div class="check">✓</div> Comunidad de familias que acompañan el proceso juntas</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── CTA ── -->
+<div class="cta-section">
+  <div class="cta-inner reveal">
+    <p class="eyebrow">Da el primer paso</p>
+    <h2>Agenda una evaluación gratuita</h2>
+    <p>Sin compromiso. Platicamos contigo sobre el paciente, sus necesidades y cómo podemos acompañarlos. El primer encuentro con el rancho es siempre sin costo.</p>
+    <div class="cta-actions">
+      <a href="https://wa.me/521XXXXXXXXXX" class="btn-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>
+        WhatsApp
+      </a>
+      <a href="mailto:contacto@ranchoelanhelo.org" class="btn-outline-white">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,12 2,6"/></svg>
+        Correo electrónico
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- ── CONTACTO ── -->
+<div id="contacto" style="background:var(--crema); padding:90px 6%;">
+  <div style="max-width:1200px; margin:0 auto;" class="reveal">
+    <p class="eyebrow">Encuéntranos</p>
+    <h2>Estamos para ti</h2>
+    <p class="section-lead">El equipo de Rancho El Anhelo responde de lunes a sábado. No dudes en escribirnos.</p>
+
+    <div class="contacto-grid">
+      <div class="contacto-card">
+        <span class="contacto-icon">📍</span>
+        <div class="contacto-title">Ubicación</div>
+        <div class="contacto-data">Jalisco, México<br/>Zona rural con acceso vehicular</div>
+      </div>
+      <div class="contacto-card">
+        <span class="contacto-icon">📱</span>
+        <div class="contacto-title">WhatsApp</div>
+        <div class="contacto-data">
+          <a href="https://wa.me/521XXXXXXXXXX" class="contacto-link">Escríbenos directo</a><br/>
+          <span style="font-size:0.8rem; color:var(--gris-suave);">Lun – Sáb · 8am – 6pm</span>
+        </div>
+      </div>
+      <div class="contacto-card">
+        <span class="contacto-icon">✉️</span>
+        <div class="contacto-title">Correo electrónico</div>
+        <div class="contacto-data">
+          <a href="mailto:contacto@ranchoelanhelo.org" class="contacto-link">contacto@ranchoelanhelo.org</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="footer-inner">
+    <a class="footer-logo" href="#">
+      <svg viewBox="0 0 120 120" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="60" cy="62" r="44" stroke="#D4A843" stroke-width="2" fill="none"/>
+        <circle cx="60" cy="62" r="38" stroke="#1A6B6B" stroke-width="1.5" fill="none"/>
+        <circle cx="60" cy="62" r="36" fill="rgba(26,107,107,0.05)"/>
+        <g fill="#D4A843" opacity="0.8">
+          <ellipse cx="18" cy="55" rx="5" ry="2.5" transform="rotate(-60 18 55)"/>
+          <ellipse cx="13" cy="62" rx="5" ry="2.5" transform="rotate(-55 13 62)"/>
+          <ellipse cx="11" cy="70" rx="5" ry="2.5" transform="rotate(-45 11 70)"/>
+          <ellipse cx="13" cy="78" rx="5" ry="2.5" transform="rotate(-35 13 78)"/>
+          <ellipse cx="19" cy="84" rx="5" ry="2.5" transform="rotate(-20 19 84)"/>
+          <ellipse cx="102" cy="55" rx="5" ry="2.5" transform="rotate(60 102 55)"/>
+          <ellipse cx="107" cy="62" rx="5" ry="2.5" transform="rotate(55 107 62)"/>
+          <ellipse cx="109" cy="70" rx="5" ry="2.5" transform="rotate(45 109 70)"/>
+          <ellipse cx="107" cy="78" rx="5" ry="2.5" transform="rotate(35 107 78)"/>
+          <ellipse cx="101" cy="84" rx="5" ry="2.5" transform="rotate(20 101 84)"/>
+        </g>
+        <polygon points="60,14 62.2,20 69,20 63.5,23.8 65.7,30 60,26.2 54.3,30 56.5,23.8 51,20 57.8,20" fill="#D4A843"/>
+        <path d="M35 87 Q33 78 36 72 Q41 62 48 59 Q55 56 61 57 Q68 58 72 65 Q76 72 74 80 Q72 87 65 89 Q56 92 46 90 Z" fill="#1B3A6E"/>
+        <path d="M65 65 Q69 60 72 54 Q75 49 74 46 Q72 43 69 46 Q67 49 67 53 Q65 57 63 61Z" fill="#1B3A6E"/>
+        <path d="M72 46 Q76 44 77 47 Q77 50 75 51 Q73 51 72 48Z" fill="#1B3A6E"/>
+        <path d="M72 46 Q68 49 65 53 Q63 57 63 61" stroke="#1A6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M35 87 Q30 85 27 80 Q24 73 26 66 Q28 61 32 63" stroke="#1A6B6B" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+        <path d="M63 89 L62 96" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M55 90 L54 97" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M45 90 L43 97" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round"/>
+        <path d="M38 88 L36 95" stroke="#1B3A6E" stroke-width="3" stroke-linecap="round"/>
+        <circle cx="83" cy="79" r="5.5" fill="#1A6B6B"/>
+        <line x1="83" y1="84" x2="83" y2="97" stroke="#1A6B6B" stroke-width="3.5" stroke-linecap="round"/>
+        <line x1="83" y1="87" x2="77" y2="93" stroke="#1A6B6B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="83" y1="87" x2="90" y2="91" stroke="#1A6B6B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="83" y1="97" x2="79" y2="106" stroke="#1A6B6B" stroke-width="3" stroke-linecap="round"/>
+        <line x1="83" y1="97" x2="87" y2="106" stroke="#1A6B6B" stroke-width="3" stroke-linecap="round"/>
+        <path d="M22" y1="108" x2="98" y2="108" stroke="#D4A843" stroke-width="1.5" fill="none" stroke-linecap="round" opacity="0.5"/>
+      </svg>
+      <div>
+        <div class="footer-brand">Rancho El Anhelo</div>
+        <div class="footer-sub">Equinoterapia para Tod@s</div>
+      </div>
+    </a>
+
+    <div class="footer-links">
+      <a href="#que-es">¿Qué es?</a>
+      <a href="#beneficios">Beneficios</a>
+      <a href="#condiciones">Condiciones</a>
+      <a href="#proceso">Proceso</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+
+    <div class="footer-copy">© 2026 Fundación Rancho El Anhelo A.C. · Todos los derechos reservados</div>
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('scrolled', window.scrollY > 40);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Mobile menu toggle
+  function toggleMenu() {
+    const links = document.querySelector('.nav-links');
+    const isOpen = links.style.display === 'flex';
+    if (isOpen) {
+      links.style.display = '';
+    } else {
+      links.style.cssText = `
+        display:flex; flex-direction:column; position:fixed;
+        top:72px; left:0; right:0; background:white;
+        padding:1.5rem 6%; gap:1.2rem;
+        border-bottom:1px solid #E2E8F0;
+        box-shadow:0 8px 24px rgba(0,0,0,0.08);
+        z-index:199;
+      `;
+    }
+  }
+
+  // Smooth close menu on link click
+  document.querySelectorAll('.nav-links a').forEach(a => {
+    a.addEventListener('click', () => {
+      const links = document.querySelector('.nav-links');
+      if (window.innerWidth < 900) links.style.display = '';
+    });
+  });
+</script>
+</body>
+</html>
